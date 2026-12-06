@@ -39,7 +39,7 @@ export default async function AboutPage() {
           </div>
           <div className="relative h-[420px] md:h-[560px]">
             <div aria-hidden className="absolute right-0 top-0 aspect-square w-[78%] rounded-full bg-accent" />
-            <Photo src={about.image_url ?? settings.hero.image_url} alt={`Portrait of ${site.site_name}`} sizes="(min-width: 768px) 40vw, 90vw" priority className="absolute bottom-0 left-0 h-[88%] w-[70%]" imgClassName="grayscale" />
+            <Photo src={about.image_url ?? settings.hero.image_url} alt={`Portrait of ${site.site_name}`} sizes="(min-width: 768px) 40vw, 90vw" priority cutout={!about.image_url} className="absolute bottom-0 left-0 h-[88%] w-[70%]" imgClassName="grayscale" />
           </div>
         </Container>
       </section>

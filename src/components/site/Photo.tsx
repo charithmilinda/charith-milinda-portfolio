@@ -13,6 +13,7 @@ export function Photo({
   imgClassName,
   priority,
   placeholderLabel,
+  cutout,
 }: {
   src: string | null | undefined;
   alt: string;
@@ -21,9 +22,11 @@ export function Photo({
   imgClassName?: string;
   priority?: boolean;
   placeholderLabel?: string;
+  /** For cut-out portraits with a transparent background: no grey box behind, never cropped, sits on the bottom edge. */
+  cutout?: boolean;
 }) {
   return (
-    <div className={cn("relative overflow-hidden bg-[#141414]", className)}>
+    <div className={cn("relative overflow-hidden", src && cutout ? "bg-transparent" : "bg-[#141414]", className)}>
       {src ? (
         <Image
           src={src}
@@ -31,7 +34,7 @@ export function Photo({
           fill
           sizes={sizes}
           priority={priority}
-          className={cn("object-cover", imgClassName)}
+          className={cn(cutout ? "object-contain object-bottom" : "object-cover", imgClassName)}
         />
       ) : (
         <div

@@ -15,6 +15,7 @@ export function Hero({ hero, name, hasWork }: { hero: SiteSettings["hero"]; name
             alt={`Portrait of ${name}`}
             sizes="(min-width: 768px) 380px, 220px"
             priority
+            cutout
             className="absolute bottom-0 left-5 h-[350px] w-[230px] md:left-[8%] md:h-[580px] md:w-[380px] md:max-w-[70%]"
             imgClassName="grayscale"
           />
