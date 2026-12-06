@@ -1,8 +1,9 @@
 import { LinkedIn, LinkIcon, Mail, Phone, Pin } from "@/components/site/Icons";
 import type { SiteSettings } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 /** Email, phone, LinkedIn and location. Anything not filled in yet is simply left out. */
-export function ContactDetails({ contact }: { contact: SiteSettings["contact"] }) {
+export function ContactDetails({ contact, className }: { contact: SiteSettings["contact"]; className?: string }) {
   const rows = [
     contact.email && { icon: <Mail />, label: contact.email, href: `mailto:${contact.email}` },
     contact.phone && { icon: <Phone />, label: contact.phone, href: `tel:${contact.phone.replace(/\s+/g, "")}` },
@@ -13,7 +14,7 @@ export function ContactDetails({ contact }: { contact: SiteSettings["contact"] }
 
   if (rows.length === 0) return null;
   return (
-    <ul className="flex flex-col gap-6 text-[15px] text-white">
+    <ul className={cn("flex flex-col gap-6 text-[15px] text-white", className)}>
       {rows.map((r) => (
         <li key={r.label} className="flex items-center gap-4">
           {r.icon}
