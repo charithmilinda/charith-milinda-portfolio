@@ -5,18 +5,11 @@ import { useActionState, useState } from "react";
 import { createProject } from "@/actions/admin/projects";
 import { Button } from "@/components/ui/button";
 import { Card, Field, Input, Notice, Select } from "@/components/ui/form";
-import { TEMPLATE_INFO } from "@/lib/templates";
+import { CATEGORY_TEMPLATE, TEMPLATE_INFO } from "@/lib/templates";
 import type { TemplateKey } from "@/lib/types";
 import type { ActionResult } from "@/lib/admin-types";
 
-const SUGGESTED: Record<string, TemplateKey> = {
-  "exhibition-stands": "exhibition-stand",
-  "event-fabrication": "event-fabrication",
-  "event-production": "event-fabrication",
-  "interior-fit-outs": "interior-fit-out",
-  "engineering-projects": "engineering",
-  "software-digital-solutions": "software-digital",
-};
+const SUGGESTED = CATEGORY_TEMPLATE;
 
 export function NewProjectForm({ categories }: { categories: { id: string; name: string; slug?: string }[] }) {
   const [state, action, pending] = useActionState<ActionResult, FormData>(createProject, {});

@@ -132,9 +132,9 @@ function SoftwareDigital({ project, photos }: Props) {
       <Facts project={project} />
       {features.length > 0 && (
         <Part label="Features">
-          <ul className="grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f, i) => (
-              <li key={i} className="flex gap-4 bg-bg p-6">
+              <li key={i} className="flex gap-4 border-r border-b border-line bg-bg p-6">
                 <span className="font-display text-xl text-accent">{String(i + 1).padStart(2, "0")}</span>
                 <span className="text-[15px] leading-relaxed text-ink-soft">{f}</span>
               </li>
@@ -164,11 +164,141 @@ function SoftwareDigital({ project, photos }: Props) {
   );
 }
 
+/* TEMPLATE 06 — Event production: event facts, production & setup, the live event, highlights */
+function EventProduction({ project, photos }: Props) {
+  const td = project.template_data;
+  return (
+    <>
+      <ProjectTitle project={project} />
+      <Cover project={project} />
+      <Facts project={project} />
+      {(td.technical_specs?.length ?? 0) > 0 && (
+        <Part label="The event">
+          <Specs items={td.technical_specs ?? []} />
+        </Part>
+      )}
+      <Overview project={project} />
+      {photos.group("setup").length > 0 && (
+        <Part label="Production">
+          <Gallery images={photos.group("setup")} title={project.title} featured={0} label="Production and setup" />
+        </Part>
+      )}
+      {td.execution_details && (
+        <Part label="Behind the scenes">
+          <RichText text={td.execution_details} />
+        </Part>
+      )}
+      {photos.group("event").length > 0 && (
+        <Part label="Live event">
+          <Gallery images={photos.group("event")} title={project.title} featured={2} label="The live event" />
+        </Part>
+      )}
+      {photos.group("highlights").length > 0 && (
+        <Part label="Highlights">
+          <Gallery images={photos.group("highlights")} title={project.title} featured={0} />
+        </Part>
+      )}
+    </>
+  );
+}
+
+/** Numbered list (features, deliverables). */
+function NumberedList({ items }: { items: string[] }) {
+  return (
+    <ul className="grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((f, i) => (
+        <li key={i} className="flex gap-4 border-r border-b border-line bg-bg p-6">
+          <span className="font-display text-xl text-accent">{String(i + 1).padStart(2, "0")}</span>
+          <span className="text-[15px] leading-relaxed text-ink-soft">{f}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* TEMPLATE 07 — Branding & advertising: brief & concept, deliverables, campaign visuals, brand in use, results */
+function BrandingAdvertising({ project, photos }: Props) {
+  const td = project.template_data;
+  const deliverables = td.features ?? [];
+  return (
+    <>
+      <ProjectTitle project={project} />
+      <Cover project={project} />
+      <Facts project={project} />
+      {td.design_details ? (
+        <Part label="The brief">
+          <h3 className="mb-6 font-display text-[40px] uppercase leading-[1.05]">Brief and <span className="text-accent">concept</span></h3>
+          <RichText text={td.design_details} />
+        </Part>
+      ) : null}
+      {deliverables.length > 0 && (
+        <Part label="Deliverables">
+          <NumberedList items={deliverables} />
+        </Part>
+      )}
+      {photos.group("campaign").length > 0 && (
+        <Part label="Campaign">
+          <Gallery images={photos.group("campaign")} title={project.title} featured={2} label="Campaign visuals" />
+        </Part>
+      )}
+      {photos.group("applications").length > 0 && (
+        <Part label="In use">
+          <Gallery images={photos.group("applications")} title={project.title} featured={0} label="Brand in use" />
+        </Part>
+      )}
+      {td.execution_details && (
+        <Part label="Results">
+          <RichText text={td.execution_details} />
+        </Part>
+      )}
+      <Overview project={project} />
+    </>
+  );
+}
+
+/* TEMPLATE 08 — Graphic design: artwork showcase first, concept, deliverables, process, tools */
+function GraphicDesign({ project, photos }: Props) {
+  const td = project.template_data;
+  const deliverables = td.features ?? [];
+  return (
+    <>
+      <ProjectTitle project={project} />
+      <Cover project={project} tall={false} circle={false} />
+      <Facts project={project} />
+      {photos.group("artwork").length > 0 && (
+        <Part label="Artwork">
+          <Gallery images={photos.group("artwork")} title={project.title} featured={1} />
+        </Part>
+      )}
+      {td.design_details ? (
+        <Part label="Concept">
+          <h3 className="mb-6 font-display text-[40px] uppercase leading-[1.05]">Design <span className="text-accent">concept</span></h3>
+          <RichText text={td.design_details} />
+        </Part>
+      ) : null}
+      {deliverables.length > 0 && (
+        <Part label="Deliverables">
+          <NumberedList items={deliverables} />
+        </Part>
+      )}
+      {photos.group("process").length > 0 && (
+        <Part label="Process">
+          <Gallery images={photos.group("process")} title={project.title} featured={0} label="Process and sketches" />
+        </Part>
+      )}
+      <Overview project={project} />
+    </>
+  );
+}
+
 export const TEMPLATES: Record<TemplateKey, (props: Props) => React.ReactNode> = {
   "exhibition-stand": ExhibitionStand,
   "event-fabrication": EventFabrication,
   "interior-fit-out": InteriorFitOut,
   engineering: Engineering,
   "software-digital": SoftwareDigital,
+  "event-production": EventProduction,
+  "branding-advertising": BrandingAdvertising,
+  "graphic-design": GraphicDesign,
 };
 

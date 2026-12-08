@@ -22,6 +22,19 @@ export const TEMPLATE_SECTIONS: Record<TemplateKey, { key: string; title: string
     { key: "documentation", title: "Technical documentation" },
   ],
   "software-digital": [{ key: "screenshots", title: "Application screenshots" }],
+  "event-production": [
+    { key: "setup", title: "Production and setup" },
+    { key: "event", title: "The live event" },
+    { key: "highlights", title: "Highlights" },
+  ],
+  "branding-advertising": [
+    { key: "campaign", title: "Campaign visuals" },
+    { key: "applications", title: "Brand in use" },
+  ],
+  "graphic-design": [
+    { key: "artwork", title: "Artwork" },
+    { key: "process", title: "Process and sketches" },
+  ],
 };
 
 export function templateKey(value: string): TemplateKey {
@@ -57,9 +70,11 @@ export function groupPhotos(project: Project) {
 }
 
 /** What each template is for, and which extra text fields it shows (used by the admin editor). */
+export type TemplateField = "technical_details" | "technical_specs" | "design_details" | "execution_details" | "features";
+
 export const TEMPLATE_INFO: Record<
   TemplateKey,
-  { name: string; description: string; fields: ("technical_details" | "technical_specs" | "design_details" | "execution_details" | "features")[] }
+  { name: string; description: string; fields: TemplateField[]; labels?: Partial<Record<TemplateField, string>> }
 > = {
   "exhibition-stand": {
     name: "Exhibition Stand",
@@ -86,4 +101,34 @@ export const TEMPLATE_INFO: Record<
     description: "Main screenshot, list of features, application screenshots and the tools used.",
     fields: ["features"],
   },
+  "event-production": {
+    name: "Event Production",
+    description: "Event facts (venue, guests, duration), production and setup photos, the live event and highlights.",
+    fields: ["technical_specs", "execution_details"],
+    labels: { technical_specs: "Event details (e.g. Venue, Guests, Duration)", execution_details: "Production notes" },
+  },
+  "branding-advertising": {
+    name: "Branding & Advertising",
+    description: "The brief and concept, list of deliverables, campaign visuals, the brand in use and the results.",
+    fields: ["design_details", "features", "execution_details"],
+    labels: { design_details: "Brief and concept", features: "Deliverables", execution_details: "Results" },
+  },
+  "graphic-design": {
+    name: "Graphic Design",
+    description: "A large artwork showcase, the design concept, deliverables and process sketches.",
+    fields: ["design_details", "features"],
+    labels: { design_details: "Design concept", features: "Deliverables" },
+  },
+};
+
+/** The default template for each category (used when creating a project). */
+export const CATEGORY_TEMPLATE: Record<string, TemplateKey> = {
+  "exhibition-stands": "exhibition-stand",
+  "event-fabrication": "event-fabrication",
+  "event-production": "event-production",
+  "interior-fit-outs": "interior-fit-out",
+  "branding-advertising": "branding-advertising",
+  "engineering-projects": "engineering",
+  "software-digital-solutions": "software-digital",
+  "graphic-designing": "graphic-design",
 };

@@ -28,7 +28,10 @@ export type TemplateKey =
   | "event-fabrication"
   | "interior-fit-out"
   | "engineering"
-  | "software-digital";
+  | "software-digital"
+  | "event-production"
+  | "branding-advertising"
+  | "graphic-design";
 
 /** Extra content some templates show. All fields are optional. */
 export type TemplateData = {

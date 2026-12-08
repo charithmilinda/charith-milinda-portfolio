@@ -85,6 +85,7 @@ export function ProjectEditor({
   const errors = result?.fieldErrors ?? {};
   const td = project.template_data ?? {};
   const fields = TEMPLATE_INFO[template].fields;
+  const fieldLabel = (key: keyof NonNullable<(typeof TEMPLATE_INFO)[TemplateKey]["labels"]>, fallback: string) => TEMPLATE_INFO[template].labels?.[key] ?? fallback;
 
   // Ask before leaving the page with unsaved changes.
   useEffect(() => {
@@ -310,7 +311,7 @@ export function ProjectEditor({
         {/* 04 TEMPLATE */}
         <Panel id="template" active={tab}>
           <p className="mb-5 text-muted">Choose how this project&apos;s page is laid out. You can change it any time; your photos and text are kept.</p>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5" role="radiogroup" aria-label="Template">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4" role="radiogroup" aria-label="Template">
             {(Object.keys(TEMPLATE_INFO) as TemplateKey[]).map((key, i) => (
               <label
                 key={key}
@@ -330,19 +331,19 @@ export function ProjectEditor({
 
           <div className="mt-8 flex flex-col gap-7">
             {fields.length === 0 ? <p className="text-sm text-faint">This template doesn&apos;t need any extra text.</p> : null}
-            <TemplateField show={fields.includes("technical_details")} label="Technical details" htmlFor="technical_details" error={errors.technical_details}>
+            <TemplateField show={fields.includes("technical_details")} label={fieldLabel("technical_details", "Technical details")} htmlFor="technical_details" error={errors.technical_details}>
               <RichTextArea id="technical_details" name="technical_details" defaultValue={td.technical_details} maxLength={5000} rows={6} />
             </TemplateField>
-            <TemplateField show={fields.includes("technical_specs")} label="Technical specifications" htmlFor="" error={errors.technical_specs}>
+            <TemplateField show={fields.includes("technical_specs")} label={fieldLabel("technical_specs", "Technical specifications")} htmlFor="" error={errors.technical_specs}>
               <SpecsInput name="technical_specs" initial={td.technical_specs ?? []} onChange={markDirty} />
             </TemplateField>
-            <TemplateField show={fields.includes("design_details")} label="Design and execution details" htmlFor="design_details" error={errors.design_details}>
+            <TemplateField show={fields.includes("design_details")} label={fieldLabel("design_details", "Design and execution details")} htmlFor="design_details" error={errors.design_details}>
               <RichTextArea id="design_details" name="design_details" defaultValue={td.design_details} maxLength={5000} rows={6} />
             </TemplateField>
-            <TemplateField show={fields.includes("execution_details")} label="Execution details" htmlFor="execution_details" error={errors.execution_details}>
+            <TemplateField show={fields.includes("execution_details")} label={fieldLabel("execution_details", "Execution details")} htmlFor="execution_details" error={errors.execution_details}>
               <RichTextArea id="execution_details" name="execution_details" defaultValue={td.execution_details} maxLength={5000} rows={6} />
             </TemplateField>
-            <TemplateField show={fields.includes("features")} label="Key features" htmlFor="features-new" error={errors.features}>
+            <TemplateField show={fields.includes("features")} label={fieldLabel("features", "Key features")} htmlFor="features-new" error={errors.features}>
               <ListInput id="features-new" name="features" initial={td.features ?? []} placeholder="e.g. Real-time stock tracking" addLabel="Add feature" maxLength={200} onChange={markDirty} />
             </TemplateField>
           </div>
