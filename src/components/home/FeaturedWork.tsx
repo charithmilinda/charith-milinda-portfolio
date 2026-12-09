@@ -25,7 +25,7 @@ export function FeaturedWork({ projects }: { projects: ProjectSummary[] }) {
                 src={p.cover?.url}
                 alt={p.cover?.alt_text || p.title}
                 sizes="(min-width: 768px) 30vw, 78vw"
-                className="h-[220px]"
+                className="aspect-video w-full"
                 imgClassName="transition-transform duration-700 group-hover:scale-[1.03]"
               />
               {p.short_description && <p className="line-clamp-2 text-sm leading-relaxed text-muted">{p.short_description}</p>}

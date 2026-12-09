@@ -7,7 +7,7 @@ import { cn, yearOf } from "@/lib/utils";
 export function ProjectCard({
   project,
   number,
-  imageClassName = "h-[300px] md:h-[340px]",
+  imageClassName = "aspect-video w-full",
   sizes = "(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw",
   className,
 }: {

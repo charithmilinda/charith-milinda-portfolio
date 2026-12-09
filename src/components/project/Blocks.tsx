@@ -259,7 +259,7 @@ export function Related({ projects }: { projects: ProjectSummary[] }) {
         <h2 className="mb-8 font-display text-[40px] uppercase">Related projects</h2>
         <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p) => (
-            <ProjectCard key={p.id} project={p} imageClassName="h-[240px]" />
+            <ProjectCard key={p.id} project={p} imageClassName="aspect-video w-full" />
           ))}
         </div>
       </section>

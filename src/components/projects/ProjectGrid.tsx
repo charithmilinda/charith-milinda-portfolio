@@ -6,8 +6,6 @@ import type { Category, ProjectSummary } from "@/lib/types";
 import { cn, pad2 } from "@/lib/utils";
 
 const PAGE_SIZE = 12;
-// Every 1st and 7th card in each group of 7 spans two columns, giving the editorial rhythm.
-const isWide = (i: number) => i % 7 === 0 || i % 7 === 6;
 
 export function ProjectGrid({ projects, categories }: { projects: ProjectSummary[]; categories: Category[] }) {
   const [active, setActive] = useState<string>("all");
@@ -51,9 +49,7 @@ export function ProjectGrid({ projects, categories }: { projects: ProjectSummary
             key={p.id}
             project={p}
             number={pad2(i + 1)}
-            className={isWide(i) ? "lg:col-span-2" : undefined}
-            imageClassName="h-[300px] md:h-[440px]"
-            sizes={isWide(i) ? "(min-width: 1024px) 66vw, (min-width: 768px) 50vw, 100vw" : undefined}
+            imageClassName="aspect-video w-full"
           />
         ))}
       </div>
