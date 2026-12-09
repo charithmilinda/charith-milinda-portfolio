@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { LightboxButton } from "./Lightbox";
@@ -37,17 +36,17 @@ export function ProjectTitle({ project, kicker }: { project: Project; kicker?: s
   );
 }
 
-export function Cover({ project, tall = true, circle = true }: { project: Project; tall?: boolean; circle?: boolean }) {
+export function Cover({ project, circle = true }: { project: Project; /** No longer used: every cover is 16:9. */ tall?: boolean; circle?: boolean }) {
   const img = project.cover;
   return (
     <Container className="relative">
       {circle && <div aria-hidden className="absolute -top-14 right-5 hidden size-[220px] rounded-full bg-accent md:right-12 md:block" />}
       {img ? (
         <LightboxButton index={0} label="Open cover photo full screen" className="relative">
-          <Photo src={img.url} alt={img.alt_text || project.title} sizes="(min-width: 1440px) 1344px, 100vw" priority className={tall ? "h-[320px] md:h-[640px]" : "h-[280px] md:h-[520px]"} imgClassName="transition-transform duration-700 group-hover:scale-[1.02]" />
+          <Photo src={img.url} alt={img.alt_text || project.title} sizes="(min-width: 1440px) 1344px, 100vw" priority className="aspect-video w-full" imgClassName="transition-transform duration-700 group-hover:scale-[1.02]" />
         </LightboxButton>
       ) : (
-        <Photo src={null} alt="" sizes="100vw" className={cn("relative", tall ? "h-[240px] md:h-[420px]" : "h-[200px] md:h-[360px]")} />
+        <Photo src={null} alt="" sizes="100vw" className="relative aspect-video w-full" />
       )}
     </Container>
   );
@@ -151,11 +150,8 @@ function GalleryImage({ img, title, sizes, className, fixedHeight }: { img: Ligh
   return (
     <figure className={className}>
       <LightboxButton index={img.index} label={`Open photo ${img.index + 1} full screen`}>
-        {img.width && img.height && !fixedHeight ? (
-          <Image src={img.url} alt={alt} width={img.width} height={img.height} sizes={sizes} className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]" />
-        ) : (
-          <Photo src={img.url} alt={alt} sizes={sizes} className={fixedHeight ?? "aspect-[4/3]"} imgClassName="transition-transform duration-500 group-hover:scale-[1.03]" />
-        )}
+        {/* Every project photo shows at 16:9. Click to see the whole photo uncropped. */}
+        <Photo src={img.url} alt={alt} sizes={sizes} className={fixedHeight ?? "aspect-video w-full"} imgClassName="transition-transform duration-500 group-hover:scale-[1.03]" />
       </LightboxButton>
       {img.caption && <figcaption className="pt-2 text-xs text-faint">{img.caption}</figcaption>}
     </figure>
@@ -178,11 +174,11 @@ export function Gallery({ images, title, featured = 1, label }: { images: Lightb
       {lead.length > 0 && (
         <div className="mb-4 grid gap-4">
           {lead.map((img) => (
-            <GalleryImage key={img.id} img={img} title={title} sizes="(min-width: 1440px) 1200px, 100vw" fixedHeight="h-[260px] md:h-[560px]" />
+            <GalleryImage key={img.id} img={img} title={title} sizes="(min-width: 1440px) 1200px, 100vw" />
           ))}
         </div>
       )}
-      <div className="columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4 [&>*]:break-inside-avoid">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {rest.map((img) => (
           <GalleryImage key={img.id} img={img} title={title} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
         ))}
@@ -205,7 +201,7 @@ export function BeforeAfter({ before, after, title }: { before: LightboxImage[];
           ].map(({ img, tag }) => (
             <div key={tag} className="relative">
               <span className={cn("absolute left-3 top-3 z-10 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em]", tag === "After" ? "bg-accent text-white" : "bg-bg/85 text-ink")}>{tag}</span>
-              {img ? <GalleryImage img={img} title={title} sizes="(min-width: 768px) 50vw, 100vw" fixedHeight="h-[240px] md:h-[380px]" /> : <Photo src={null} alt="" sizes="50vw" className="h-[240px] md:h-[380px]" />}
+              {img ? <GalleryImage img={img} title={title} sizes="(min-width: 768px) 50vw, 100vw" /> : <Photo src={null} alt="" sizes="50vw" className="aspect-video w-full" />}
             </div>
           ))}
         </div>
